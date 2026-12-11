@@ -1,0 +1,45 @@
+/* 视频背景插件：全屏视频层（内容之下、宿主背景之上）
+   层级约定：宿主 #bg-canvas / .aurora / .grid / .scan / .vig 为 z-index:0，
+   页面内容 .shell 为 z-index:5，所以视频层也用 z-index:0 并排在背景层之后，
+   同时按配置隐藏宿主背景层（html.vb-hide-host）。 */
+
+.vb-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.vb-bg.vb-ready {
+    /* 目标透明度由 ini 的 Opacity 决定，脚本写入 --vb-opacity */
+    opacity: var(--vb-opacity, 1);
+}
+
+.vb-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 默认铺满并裁切；具体值由 ini 覆盖 */
+    object-fit: cover;
+    object-position: center;
+    background: transparent;
+}
+
+.vb-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+}
+
+/* 隐藏宿主自带背景层（星粒 / 极光 / 网格 / 扫描线 / 暗角） */
+html.vb-hide-host #bg-canvas,
+html.vb-hide-host .aurora,
+html.vb-hide-host .grid,
+html.vb-hide-host .scan,
+html.vb-hide-host .vig {
+    display: none !important;
+}
